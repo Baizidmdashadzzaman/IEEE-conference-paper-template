@@ -1,0 +1,392 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{booktabs} % Add this in your preamble if not already
+\usepackage{makecell} % add this in preamble
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+    \usepackage{hyperref}
+\definecolor{lightgray}{HTML}{F2F2F2}
+\definecolor{tableblue}{HTML}{DCE6F1}
+\definecolor{headerblue}{HTML}{D9E1F2}
+\definecolor{lightgray}{HTML}{F7F7F7}
+\definecolor{headerblue}{HTML}{D9E1F2}
+\definecolor{lightgray}{HTML}{F7F7F7}
+\definecolor{lightgreen}{HTML}{E2EFDA} % highlight best optimizer
+\begin{document}
+
+\makeatletter
+\newcommand{\linebreakand}{%
+  \end{@IEEEauthorhalign}
+  \hfill\mbox{}\par
+  \mbox{}\hfill\begin{@IEEEauthorhalign}
+}
+\providecommand{\keywords}[1]
+{
+  \small	
+  \textbf{\textit{Keywords---}} #1
+}
+
+\makeatother
+
+\makeatletter
+\newcommand{\conf}[1]{%
+\def\ps@IEEEtitlepagestyle{% default title page headers, no footers
+\def\@oddhead{\parbox[b]{\dimexpr \textwidth-\wd\headerbox-\columnsep}{\raggedright \fontsize{10}{12}\selectfont #1}}%
+\let\@evenhead\@empty
+\def\@oddfoot{\mycopyrightnotice}%
+\let\@evenfoot\@empty}}
+
+\newcommand{\mycopyrightnotice}{\raggedright \fontsize{10}{12}\selectfont 979-8-3315-9281-3/25/\$31.00 ©2025 IEEE\hfill}
+
+\makeatother
+
+%------conference Name-------%
+\conf{2025 IEEE 4th International Conference on Robotics, Automation, Artificial-Intelligence and Internet-of-Things (RAAICON)
+27-28 November 2025, Military Institute of Science and Technology, Dhaka, Bangladesh
+}
+
+\title{ Attention Enhanced Deep Learning Framework for Lumpy Skin Disease Detection in Cattle
+\\
+}
+
+% Authors and affiliations (6 authors in 2 rows, 3 columns)
+
+
+
+
+
+\author{
+    \begin{tabular}{cc}
+        % --- First row (2 authors) ---
+        \begin{tabular}{@{}c@{}}
+            Baizid Kamruzzaman\\
+            \textit{Department of Computer}\\
+            \textit{Science and Engineering}\\
+            \textit{International Islamic University Chittagong}\\
+            Chattogram, Bangladesh\\
+            baizidzaman019@gmail.com
+        \end{tabular}
+        \hspace{2cm} % horizontal gap between authors
+        &
+        \begin{tabular}{@{}c@{}}
+            Shadman Yaser\\
+            \textit{Department of Computer }\\
+            \textit{Science and Engineering}\\
+            \textit{International Islamic University Chittagong}\\
+            Chattogram, Bangladesh\\
+            shadmanyaser890@gmail.com
+        \end{tabular}
+
+
+        \vspace{0.2cm}
+        \\[0.5em] % vertical gap between rows
+
+        % --- Second row (2 authors) ---
+        \begin{tabular}{@{}c@{}}
+           Mohammed Jayed\\
+            \textit{Department of Computer}\\
+            \textit{Science and Engineering}\\
+            \textit{International Islamic University Chittagong}\\
+            Chattogram, Bangladesh\\
+            Mohammedjayed516@gmail.com
+        \end{tabular}
+        \hspace{2cm}
+        &
+        \begin{tabular}{@{}c@{}}
+            Md. Sadman Hasan\\
+            \textit{Department of Computer}\\
+            \textit{Science and Engineering}\\
+            \textit{International Islamic University Chittagong}\\
+            Chattogram, Bangladesh\\
+            hasansadman92@gmail.com
+        \end{tabular}
+    \end{tabular}
+}
+
+
+
+
+
+
+
+
+\maketitle
+
+\begin{abstract}
+Timely and precise identification of Lumpy Skin Disease (LSD) in cattle is vital for minimizing economic damage and preventing widespread outbreaks in livestock.The manual examination of skin lesions requires considerable time, is vulnerable to mistakes, and depends heavily on veterinary expertise, thereby restricting its use in widespread surveillance. Existing automated approaches often fail to capture the complex visual patterns of LSD lesions, reducing diagnostic reliability.To address this, we propose an attention-enhanced deep learning framework that combines EfficientNetB3 as a lightweight yet powerful feature extractor with the Convolutional Block Attention Module (CBAM) to refine both spatial and channel features. The model was trained and validated on the publicly available “Lumpy Skin Images Dataset” by Chauhan (2023), achieving a test accuracy of 97.03\%, with an AUC score of 0.990, precision of 0.978, recall of 0.964, F1-score of 0.971, Cohen’s Kappa of 0.941, and a Matthews Correlation Coefficient of 0.941.Furthermore, Grad-CAM was employed to enhance explainability by highlighting clinically significant regions, thereby making the decision-making process more transparent to veterinarians.These results demonstrate that the proposed framework not only achieves high diagnostic performance but also addresses the “black box” problem in AI, thereby improving trust in automated LSD screening systems.To ensure practical usability, the trained model was also deployed as a fully functional web application, enabling real time prediction for end users.This integration of accuracy, interpretability, and accessibility highlights the framework’s potential for large-scale adoption in livestock disease monitoring and control.
+
+\end{abstract}
+
+\begin{IEEEkeywords}
+EfficientNetB3, CBAM,Grad-CAM, Lumpy Skin Disease,web application, Explainable AI, Deep Learning. 
+
+\end{IEEEkeywords}
+
+\section{Introduction}
+Lumpy Skin Disease is a viral infection that affects cattle. It is caused by the Lumpy Skin Disease Virus (Capripoxvirus). The condition is marked by high fever, swelling of lymph nodes, and the formation of firm nodules on the skin, often resulting in skin lesions, weight reduction, decreased milk yield, reproductive problems, and in some cases death. In recent years, Lumpy Skin Disease has become one of the most concerning transboundary animal diseases, expanding its presence from Africa to the Middle East, Asia, and certain regions of Europe  where it has caused severe effects on cattle health and the livestock sector. Both the Food and Agriculture Organization and the World Organisation for Animal Health classify LSD as a major risk to food security and global trade because of its rapid spread and substantial economic impact \cite{p1}. Conventionally, the detection of LSD is based on clinical observation along with laboratory methods like PCR and virus isolation. Despite their accuracy, these techniques are often expensive, time consuming, and difficult to implement in rural areas or under limited resource conditions. Manual lesion identification by veterinarians is also labor-intensive, prone to diagnostic errors, and unsuitable for large-scale disease surveillance \cite{p2}. As a result, there is need for efficient, automated, and scalable diagnostic tools that can support early detection and outbreak control.With the rapid growth of deep learning in veterinary and medical imaging, computer-aided diagnostic (CAD) systems have shown promising potential in automating lesion detection and classification tasks. Recent studies demonstrate that convolutional neural networks (CNNs) can effectively capture complex lesion patterns, improving diagnostic consistency and reducing human error \cite{p3}. Nevertheless, many current methods struggle to accurately pinpoint clinically relevant lesion areas and lack sufficient explainability, both of which are essential for building confidence among veterinary professionals.To address these problems, this study proposes an Attention-Enhanced Deep Learning Framework for LSD detection. The framework leverages EfficientNetB3 as a computationally efficient feature extractor and integrates the Convolutional Block Attention Module to refine both spatial and channel-wise features. Additionally, Grad-CAM is used to generate lesion-specific heatmaps, ensuring interpretability by highlighting regions of clinical importance. The model was evaluated on the publicly available “Lumpy Skin Images Dataset” by Chauhan (2023) \cite{p13}, achieving a test accuracy of 97.03\%, an AUC score of 0.990, and high performance across precision, recall, F1-score, Cohen’s Kappa, and Matthews Correlation Coefficient metrics. To facilitate real world usability, the trained model was deployed as a fully functional web application, allowing end users to perform real-time predictions and visualize results interactively. This work contributes towards developing a reliable and explainable AI assisted system for LSD detection, enabling early disease management, improving veterinary decision making, and supporting large scale livestock health monitoring.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\columnwidth,height=0.55\columnwidth]{Goru Normal.png}
+    \caption{Sample Image of Healty Cattle}
+    \label{fig: Setup of Real-time checking system}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\columnwidth,height=0.55\columnwidth]{Lumphy.png}
+    \caption{Sample Image of LSD Effected Cattle}
+    \label{fig: Setup of Real-time checking system}
+\end{figure}
+
+
+
+\section{Literature Review }
+
+\cite{p1} Developed a CNN-based system for diagnosis of LSD in cattle with Kaggle dataset. The system got 73\% of the answers right, but it didn't work as well as it could have because of problems with the dataset and class imbalance. The study showed that it is possible to use machine learning to find LSD in livestock early on.
+
+\cite{p2} Studied deep learning models such as MobileNetV2 and ResNet50V2 for LSD diagnosis in cattle. The approach of transfer learning and pretrained models were used in the study to improve the feature extraction and model’s performance. Out of all the models, DenseNet121 presented the accuracy of 90.36\%, which holds promise for fast and accurate disease detection in cattle and provides opportunities for early diagnosis on farm premises.
+
+\cite{p3} Investigated multiple CNN models including MobileNetV2, DenseNet201, and InceptionResNetV2 for the detection of LSD in cattle. According to the research, MobileNetV2 performed the most effectively with 96\% accuracy.  It indicated potential of CNNs for feature extraction and image classification through multiple layers and pooling layers, but also indicated the need for improved and bigger datasets to take into account differences of cattle species and infection stage.
+
+\cite{p4} Used ResNet-50 for LSD detection in cattle and obtained 93.9\% testing accuracy and 96.85\% validation accuracy. Image pre-processing was used for the improvement of image quality and to suppress the noise using techniques such as Gaussian filter, and histogram equalization. A model ResNet-50 trained on segmented images produced an improvement over previous models, indicating a robust means for early LSD detection in cattle.
+ 
+\cite{p5} Used CNN models such as VGG16, VGG19 and InceptionV3 for representation learning in LSD identification. The results of the study indicated great enhancement in feature extraction performance when machine learning classifiers such as KNN, SVM, and ANN were considered. It brought to attention the superiority of deep learning for improved and efficient disease detection but also emphasized the necessity for improved dataset augmentation for improved classifier performance.
+
+\cite{p6} Studied the prevalence of Lumpy Disease (LSD) in Khulna, Bangladesh revealing a 54.22\% prevalence in cattle and that female cattle are more susceptible than male. Antibacterial treatments of the secondary infections were also considered, demonstrating that the drugs Oxytetracycline, Cephalosporin and Marbofloxacin were effective against infected cattle. The results underline the necessity of vaccination and quarantine measures for LSD control.
+
+\cite{p7} Proposed various CNN architectures, EfficientNetB7, MobileNetV2, VGG16, InceptionV3, and ResNet50 to detect Lumpy Disease Virus (LSDV). The study showed that CNNs might be more sensitive and effective at detecting LSD, especially at the early stage than common methods. The introduction of regression algorithms significantly improved the performance of the model, providing clues on the stage of severity of the virus and emphasizing the potential of CNNs for future use in virus detection.
+
+\cite{p8} Employed classic machine learning models, including Logistic Regression, Decision Tree for LSD diagnosis. These models showed good prediction performance. The study revealed that CNN-based models are more suitable to complex image classification tasks, particularly in case of diseases such as LSD, where visual features are narrow and difficult to represent by traditional methods.
+
+\cite{p9} Investigated the mechanisms of LSDV pathogenesis in indigenous cattle and observed that the incubation time lasted 5 days, with fever, skin nodules and lymphadenopathy first appearing by day 5 post-infection, and peaking at days 11–14. 100\% seroconversion had been fulfilled by day 13 and histopathological observation showed necrosis, thrombosis, and edema had been in the skin, lung, lymph node, etc. This investigation demonstrated the strain-dependent virulence of LSDV and the requirement of regional treatment.
+
+\cite{p10} Studied identifying Lumpy Skin Disease (LSD), breed of cattle, estimated weight using the CNN approach. The study emphasized the application of image processing methods (e.g. segmentation, and texture analysis) for feature extraction. It was demonstrated that CNNs in comparison with the conventional methods could recognize LSD more correctly and rapidly, providing a promising tool for early diagnosis and feed management of farm animals
+
+\cite{p11} Compared pretrained models such as VGG16 and MobileNetV2 for LSD detection in cattle and reported 96\% accuracy. The fact that the transfer learning and image preprocessing could improve the performance of the model was proved in this study, with VGG16 and MobileNetV2 being the best modules for early LSD detection.
+
+\cite{p12} Proposed MobileRMSNet to diagnose LSD. The model provided 95\% accuracy, was of high precision and recall.It efficiently handled problems such as the gradient vanishing and feature recycle, and make the best of deep learning to LSD detection in cattle. This was superior to traditional procedures and had high potential for real time diagnosis on the farms.
+
+\section{Proposed Methodology }
+\subsection{Dataset Description}
+The “Lumpy Skin Images Dataset” by Chauhan (2023) \cite{p13} is a carefully prepared collection of images aimed at supporting the detection and classification of LSD in cattle. It is structured into two main folders: Lumpy Skin, which contains 324 images of infected skin, and Normal Skin, which includes 700 images of healthy skin. The photos have been changed to 256×256 pixels and saved as PNG files, which means they may be used in research. Researchers may use the information to create automated models for LSD detection that are both accurate and efficient. This will help with early diagnosis and improved management of cattle health.
+\begin{table}[htbp]
+\centering
+\caption{Number of Images for Lumpy and Normal Skin Categories}
+\label{tab:image_categories}
+\renewcommand{\arraystretch}{1.25} % increase row height
+
+\begin{tabular}{|c|l|c|}
+\hline
+\rowcolor{headerblue}
+\color{black}\textbf{Category} & \color{black}\textbf{Description} & \color{black}\textbf{Number of Images} \\ \hline
+
+\rowcolor{lightgray} Lumpy Skin  & Infected skin & 324 \\ \hline
+\rowcolor{lightgray} Normal Skin & Healthy skin  & 700 \\ \hline
+
+\end{tabular}
+\end{table}
+
+
+
+
+
+\subsection{Pre Processing}
+A preprocessing pipeline was implemented to prepare the images for the DL model. We resized all pictures to 224x224 pixels and normalized them using the specific mean (0.485,0.456,0.406) and standard deviation (0.229,0.224,0.225).The dataset was then split into training(70\%) , validation(10\%), and test sets(20\%).For the training set, images were augmented by random resized cropping, horizontal flipping, rotation, and color jitter to enhance model generalization. Validation and test images were resized to slightly larger dimensions and center cropped to 224×224 pixels.  
+
+\subsection{Overview}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\columnwidth,height=0.7\columnwidth]{main diagram 2.png}
+    \caption{Proposed Methodology }
+    \label{fig: Setup of Real-time checking system}
+\end{figure}
+
+
+
+Initially, cattle images undergo a two phase data preparation process, consisting of preprocessing and augmentation. This ensures that the data is clean and diverse, which is essential for training robust deep learning models. The preprocessed images are then fed into ImageNet-trained CNNs that act as feature extractors. The models evaluated in this study include EfficientNet-B3, DenseNet-169, MobileNetV2, ResNet50V2, and ConvNeXt-tiny.To further enhance diagnostic accuracy, the CBAM \cite{p14} is incorporated.The CBAM enhances the quality of learned features by applying channel attention and spatial attention in a sequential manner. Through channel attention, the network adaptively reweights the feature maps, highlighting the most informative channels and reducing the influence of less important ones. This is achieved using global average pooling and max pooling, followed by a shared multi-layer perceptron. Spatial attention, on the other hand, pinpoints the most critical regions within each feature map by generating an attention map based on channel-wise pooling operations and a subsequent convolution layer. By integrating these two mechanisms, CBAM enables the model to capture highly discriminative features both across channels and within spatial dimensions, thereby improving lesion localization and boosting classification accuracy. The refined feature maps are then processed through adaptive average pooling, flattened, and passed through a dropout layer before being classified via a fully connected layer. Among the tested models, EfficientNet-B3 \cite{p15} combined with CBAM demonstrated superior performance, achieving a test accuracy of 97.\% and an AUC score of 0.990, establishing it as a robust, reliable framework for precise and interpretable LSD.
+
+\vspace{1cm}
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\columnwidth,height=0.6\columnwidth]{Grad-Cam.png}
+    \caption{Grad-Cam Visualization 
+}
+    \label{fig: Setup of Real-time checking system}
+\end{figure}
+
+To deal with the "black box" aspect of AI, Grad-CAM \cite{p16} is used to make visual heatmaps that show the parts of the image that the model thought were most important for its decision. This makes it easy for vets to see how the system works.
+
+
+
+\subsection{System Development}
+The trained Lumpy Skin Disease detection model, saved in the H5 format, was integrated into a practical and user-friendly system. The system's architecture is composed of a front-end interface built with HTML, CSS, JS to provide user friendly experience for clinicians. The Flask framework serves as the backend, responsible for loading the trained model and processing the images of cattle uploaded by the user. This setup allows for real-time inference, where the Flask backend takes an uploaded image, runs the prediction using the loaded H5 model, and sends the result back to the front-end for display. The system's deployment on a server makes it accessible for large-scale use and simplifies the screening process for veterinarians. The application is deployed and can be accessed at the following link: https://lump-disease-detector.onrender.com/
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\columnwidth,height=0.7\columnwidth]{prototype image 2.png}
+    \caption{System Image}
+    \label{fig: Setup of Real-time checking system}
+\end{figure}
+
+
+
+\section{Result and Evaluation}
+\subsection{Training procedure}
+
+To handle class imbalance in the lumpy skin images dataset, we used the \textit{Focal Loss} \cite{p17} function, which down-weights easy examples and focuses on hard or misclassified ones. With parameters $\gamma = 2$ and $\alpha = 1$, this method improves performance on underrepresented classes. To avoid overfitting, a Dropout rate of $0.4$ is implemented. Additionally, \textit{Early Stopping} is used as a regularization method.
+
+\begin{equation}
+FL(p_it) = -\alpha (1 - p_t)^{\gamma} \log(p_t)
+\end{equation}
+
+
+
+
+
+
+\begin{table}[htbp]
+\centering
+\caption{Training Parameters and Hyperparameter Configuration of the Proposed Model}
+\label{tab:train_params}
+\renewcommand{\arraystretch}{1.25} % row height
+\setlength{\tabcolsep}{10pt} % column padding
+
+\begin{tabular}{p{4cm} p{4cm}}
+
+\rowcolor{tableblue}
+\textbf{Parameter} & \textbf{Value} \\ 
+\midrule
+\rowcolor{lightgray} Image Size         & 256 $\times$ 256 \\ 
+Learning Rate      & 0.0002 \\ 
+\rowcolor{lightgray} Optimizer          & SGD, AdamW, Adamax \\ 
+Loss Function      & Focal Loss \\ 
+\rowcolor{lightgray} Epochs             & 30 \\ 
+Batch Size         & 16 \\ 
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+
+
+\subsection{Metrics for Performance }
+
+
+\begin{table}[htbp]
+\centering
+\caption{Model Performance Comparison for Lumpy Skin Disease Detection}
+\label{tab:model_comparison}
+\renewcommand{\arraystretch}{1.25} % Increase row height slightly
+
+\begin{tabular}{|l|c|c|c|c|c|c|c|}
+\hline
+\rowcolor{headerblue}
+\textbf{Model} & \textbf{Acc.} & \textbf{AUC} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{C.K} & \textbf{MCC} \\ \hline
+
+\rowcolor{lightgray} EfficientNet-B3 & 97.03\% & 0.99 & 0.9783 & 0.96 & 0.97 & 0.9407 & 0.9408 \\ \hline
+DenseNet-169    & 95.83\% & 0.99 & 0.9831 & 0.93 & 0.95 & 0.9167 & 0.9179 \\ \hline
+\rowcolor{lightgray} MobileNetV2     & 95.00\% & 0.98 & 0.9828 & 0.91 & 0.95 & 0.9001 & 0.9021 \\ \hline
+ResNet-50V2     & 95.83\% & 0.99 & 0.9672 & 0.95 & 0.95 & 0.9166 & 0.9167 \\ \hline
+\rowcolor{lightgray} ConvNeXt-Tiny   & 96.67\% & 0.98 & 0.9781 & 0.95 & 0.96 & 0.9333 & 0.9335 \\ \hline
+
+\end{tabular}
+\end{table}
+
+
+
+
+
+EfficientNet-B3+CBAM, when using the AdamW optimizer, outperformed the other models, achieving a test accuracy of 97.03\%, an AUC score of 0.990, precision of 0.978, recall of 0.964, F1-score of 0.971, Cohen’s Kappa of 0.941, and a MCC of 0.941.
+
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison Based on Different Optimizers}
+\label{tab:optimizer_comparison}
+\renewcommand{\arraystretch}{1.25} % increase row height
+
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\rowcolor{headerblue}
+\textbf{Optimizer} & \textbf{Test Accuracy (\%)} & \textbf{Precision} & \textbf{Recall} & \textbf{F1 Score} \\ \hline
+
+\rowcolor{lightgray} AdamW  & 97.03 & 0.9783 & 0.96 & 0.97 \\ \hline
+Adamax & 95.56 & 0.9638 & 0.95 & 0.95 \\ \hline
+\rowcolor{lightgray} SGD    & 71.48 & 0.6721 & 0.87 & 0.76 \\ \hline
+
+\end{tabular}
+\end{table}
+
+
+
+EfficientNet-B3 with CBAM and the AdamW optimizer outperforms models using the SGD and Adamax optimizers.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\columnwidth,height=0.6\columnwidth]{tc-vc.png}
+    \caption{Training Accuracy vs. Validation Accuracy for AdamW.}
+    \label{fig: Setup of Real-time checking system}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\columnwidth,height=0.6\columnwidth]{tl-vl.png}
+    \caption{Training Loss vs. Validation loss for AdamW. 
+}
+    \label{fig: Setup of Real-time checking system}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\columnwidth,height=0.6\columnwidth]{Confusion matrix.png}
+    \caption{Confusion Matrix for  AdamW. 
+}
+    \label{fig: Setup of Real-time checking system}
+\end{figure}
+
+
+
+
+\subsection{Comparison With Previous Work 
+}
+
+
+\cite{p1} Developed a CNN based system which was created in 2025 and was validated on the "Lumpy Skin Images Dataset" by Chauhan (2023). Our proposed methodology outperformed it, getting an accuracy of 97.03\%, an AUC score of 0.990, a precision of 0.978, a recall of 0.964, an F1-score of 0.971, a Cohen’s Kappa of 0.941, and a MCC of 0.941.
+
+
+
+
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison With Previous Work}
+\label{tab:optimizer_comparison}
+\begin{tabular}{|l|l|l|l|l|l|l|l|}
+\hline
+\rowcolor[HTML]{DDDFFF} 
+Model                                                                                 & \begin{tabular}[c]{@{}l@{}}Test\\ Acc\end{tabular}    & AUC                                                 & Pre                                                & Rec                                                & \begin{tabular}[c]{@{}l@{}}F1 \\ Score\end{tabular} & \begin{tabular}[c]{@{}l@{}}C.\\  Kappa\end{tabular} & MCC                                                 \\ \hline
+\begin{tabular}[c]{@{}l@{}}{}\cite{p1}{} Previous \\ work\\ Proposed\\  Method\end{tabular} & \begin{tabular}[c]{@{}l@{}}73.31\\ 97.03\end{tabular} & \begin{tabular}[c]{@{}l@{}}0.58\\ 0.99\end{tabular} & \begin{tabular}[c]{@{}l@{}}0.6\\ 0.97\end{tabular} & \begin{tabular}[c]{@{}l@{}}0.5\\ 0.96\end{tabular} & \begin{tabular}[c]{@{}l@{}}0.54\\ 0.97\end{tabular} & \begin{tabular}[c]{@{}l@{}}0.16\\ 0.94\end{tabular} & \begin{tabular}[c]{@{}l@{}}0.16\\ 0.94\end{tabular} \\ \hline
+\end{tabular}
+\end{table}
+
+
+\section{Conclusion and Future Work
+}
+This research introduces an attention-enhanced deep learning framework for the automated detection of Lumpy Skin Disease (LSD). The framework, which integrates EfficientNetB3 with a Convolutional Block Attention Module (CBAM), achieved a high diagnostic performance with a test accuracy of 97.03\% and an AUC score of 0.990. A key contribution is the use of Grad-CAM to provide visual explanations, addressing the AI "black box" problem and enhancing trust among veterinary professionals. The framework's deployment as a web application demonstrates its practical utility for real-time, large-scale disease surveillance.Future work should focus on things like adding more breeds, conditions, and disease stages to the dataset to make the model more robust, looking into more advanced XAI techniques to better understand the model's decisions, and adding more features to the web application to make it more reliable.
+
+
+\bibliographystyle{IEEEtran}
+\bibliography{ABC}
+
+\end{document}
